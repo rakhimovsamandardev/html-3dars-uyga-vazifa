@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Frontend Kids · 3-Qo‘shimcha dars: Uyga vazifa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #032229;
+      --bg-canvas: #052c35;
+      --bg-card: #083843;
+      --bg-deep: #042128;
+      --cyan: #18e0f7;
+      --cyan-dim: rgba(24, 224, 247, 0.14);
+      --cyan-border: rgba(24, 224, 247, 0.35);
+      --yellow: #facc15;
+      --green: #34d399;
+      --red: #fb7185;
+      --text-main: #ffffff;
+      --text-muted: #93b7bf;
+      --grid-line: rgba(24, 224, 247, 0.06);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+    }
+
+    body.light-mode {
+      --bg-outer: #e6f2f5;
+      --bg-canvas: #f4fafb;
+      --bg-card: #ffffff;
+      --bg-deep: #e8f4f7;
+      --cyan: #0284c7;
+      --cyan-dim: rgba(2, 132, 199, 0.12);
+      --cyan-border: rgba(2, 132, 199, 0.35);
+      --text-main: #082f38;
+      --text-muted: #4b6e76;
+      --grid-line: rgba(2, 132, 199, 0.07);
+      --border-subtle: rgba(8, 47, 56, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-outer);
+      color: var(--text-main);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    code, .mono { font-family: 'JetBrains Mono', monospace; }
+    .ru { font-family: 'JetBrains Mono', monospace; font-size: 0.78em; font-weight: 600; color: var(--cyan); opacity: 0.85; }
+
+    .topbar {
+      min-height: 60px; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle); background: rgba(3, 34, 41, 0.92);
+    }
+    body.light-mode .topbar { background: rgba(255, 255, 255, 0.95); }
+
+    .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cyan); font-weight: 800; }
+    .lesson-title { font-size: 14px; font-weight: 700; }
+    .home-pill { padding: 5px 13px; border-radius: 999px; border: 1px solid var(--cyan-border); background: var(--cyan-dim); color: var(--cyan); font-weight: 800; font-size: 11px; }
+    .icon-btn { height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--bg-card); color: var(--text-main); font-weight: 700; cursor: pointer; }
+
+    .stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 14px 20px; overflow: hidden; }
+    .frame {
+      width: 100%; max-width: 1120px; height: 100%; max-height: 630px;
+      background-color: var(--bg-canvas);
+      background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 30px 30px;
+      border: 1px solid var(--cyan-border);
+      border-radius: 26px;
+      padding: 28px 36px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.35);
+    }
+
+    .slide { display: none; min-height: 100%; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .slide.active { display: flex; }
+
+    .tag { font-family: 'JetBrains Mono', monospace; color: var(--cyan); font-size: 12px; font-weight: 700; }
+    h1.stitle { font-size: clamp(22px, 3vw, 30px); font-weight: 900; line-height: 1.18; margin-top: 4px; }
+
+    .btn-cyan { background: var(--cyan); color: #032229; border: none; padding: 10px 20px; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .btn-ghost { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-subtle); padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 12px; cursor: pointer; }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; flex: 1; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .code-box {
+      background: #03191e; color: #7dd3fc; padding: 12px 14px; border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.55; white-space: pre-wrap;
+    }
+
+    .quiz-list { display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: center; }
+    .q-row {
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px;
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .q-row.ok { border-color: var(--green); background: rgba(52, 211, 153, 0.14); }
+    .q-row.bad { border-color: var(--red); background: rgba(251, 113, 133, 0.14); }
+
+    .play-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; flex: 1; }
+    textarea.editor {
+      width: 100%; min-height: 190px; background: #03191e; color: #7dd3fc;
+      border: 1px solid var(--border-subtle); border-radius: 14px; padding: 14px;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.5; resize: none; outline: none;
+    }
+    .preview-frame { width: 100%; min-height: 190px; background: #ffffff; border: none; border-radius: 14px; }
+
+    .hw-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; flex: 1; }
+    .step-item { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; line-height: 1.45; }
+    .num-sq { width: 26px; height: 26px; border-radius: 8px; background: var(--cyan-dim); color: var(--cyan); font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+    .browser-mock { background: #ffffff; color: #0f172a; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .mock-red { color: #dc2626; font-weight: 700; font-size: 14px; padding: 4px 8px; background: #fef2f2; border-radius: 6px; }
+    .mock-picked { color: #032229; background: #facc15; font-weight: 900; font-size: 14px; padding: 6px 10px; border-radius: 8px; border-left: 4px solid #0284c7; }
+
+    .check-card {
+      background: var(--bg-card); border: 1.5px solid var(--border-subtle); border-radius: 14px;
+      padding: 14px 18px; display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .check-card.done { border-color: var(--green); background: rgba(52, 211, 153, 0.14); color: var(--green); }
+
+    .bottombar {
+      min-height: 58px; padding: 8px 20px; border-top: 1px solid var(--border-subtle);
+      background: rgba(3, 34, 41, 0.94); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    body.light-mode .bottombar { background: rgba(255, 255, 255, 0.96); }
+    .dots { display: flex; gap: 6px; flex: 1; max-width: 420px; }
+    .dot { height: 6px; flex: 1; border-radius: 999px; background: rgba(255,255,255,0.16); cursor: pointer; }
+    .dot.active { background: var(--cyan); }
+
+    @media (max-width: 820px) {
+      .cheat-grid, .play-3, .hw-grid { grid-template-columns: 1fr; }
+      .home-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">3-QO‘SHIMCHA DARS · UYGA VAZIFA <span class="ru">(ДОМАШНЕЕ ЗАДАНИЕ)</span></div>
+      <div class="lesson-title">CSS asoslari — Mustaqil takrorlash</div>
+    </div>
+    <div class="home-pill">🏠 UYDA BAJARISH UCHUN</div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span class="mono" style="font-size:13px; font-weight:800; color:var(--cyan);" id="slideCounter">01 / 05</span>
+      <button class="icon-btn" onclick="document.body.classList.toggle('light-mode')">☾ / ☀</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="frame" id="scrollFrame">
+
+      <!-- SLIDE 1: CHEAT SHEET -->
+      <section class="slide active">
+        <div>
+          <div class="tag">&lt;01 · eslatma&gt;</div>
+          <h1 class="stitle">Bugungi 4 ta asosiy qoida <span class="ru">(шпаргалка)</span></h1>
+        </div>
+
+        <div class="cheat-grid">
+          <div class="card">
+            <b style="color:var(--cyan);">1. Inline CSS <span class="ru">(встроенный стиль)</span></b>
+            <div class="code-box">&lt;h1 style="color: cyan;"&gt;Salom&lt;/h1&gt;</div>
+          </div>
+
+          <div class="card">
+            <b style="color:var(--yellow);">2. External CSS <span class="ru">(внешний файл)</span></b>
+            <div class="code-box">&lt;link rel="stylesheet" href="style.css"&gt;</div>
+          </div>
+
+          <div class="card">
+            <b style="color:var(--green);">3. Element vs Class selector</b>
+            <div class="code-box">p { color: red; }         /* hamma p */
+.baxti { color: blue; }   /* faqat laqab */</div>
+          </div>
+
+          <div class="card">
+            <b style="color:var(--cyan);">4. Rang va Fon <span class="ru">(текст и фон)</span></b>
+            <div class="code-box">color: yellow;            /* matn */
+background-color: black;  /* orqa fon */</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: MINI QUIZ -->
+      <section class="slide">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="tag">&lt;02 · tezkor-test&gt;</div>
+            <h1 class="stitle">O‘zingizni tekshiring <span class="ru">(проверь себя)</span></h1>
+          </div>
+          <span class="mono" style="background:var(--cyan); color:#032229; padding:5px 14px; border-radius:999px; font-weight:800;" id="quizScore">0 / 5</span>
+        </div>
+
+        <div class="quiz-list" id="quizList"></div>
+      </section>
+
+      <!-- SLIDE 3: SANDBOX -->
+      <section class="slide">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="tag">&lt;03 · jonli-sinov&gt;</div>
+            <h1 class="stitle">HTML va CSS’ni sinab ko‘ring <span class="ru">(попробуй сам)</span></h1>
+          </div>
+          <button class="btn-ghost" onclick="resetSandbox()">↻ Tiklash</button>
+        </div>
+
+        <div class="play-3">
+          <textarea class="editor" id="sbHtml" oninput="renderSandbox()"></textarea>
+          <textarea class="editor" id="sbCss" oninput="renderSandbox()"></textarea>
+          <iframe class="preview-frame" id="sbFrame"></iframe>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: HOMEWORK -->
+      <section class="slide">
+        <div>
+          <div class="tag">&lt;04 · asosiy-vazifa&gt;</div>
+          <h1 class="stitle">Vazifa: 5 ta &lt;p&gt; qizil + 1 ta “laqab” (.class)</h1>
+        </div>
+
+        <div class="hw-grid">
+          <div class="card">
+            <div style="display:flex; flex-direction:column; gap:13px; margin:auto 0;">
+              <div class="step-item"><span class="num-sq">1</span><span><code>index.html</code> va <code>style.css</code> fayllarini yarating va <code>&lt;link&gt;</code> bilan ulang.</span></div>
+              <div class="step-item"><span class="num-sq">2</span><span><code>&lt;h1&gt;</code> sarlavha va <b>5 ta &lt;p&gt;</b> (masalan, 5 ta o‘yin yoki 5 ta do‘stingiz ismi) yozing.</span></div>
+              <div class="step-item"><span class="num-sq">3</span><span>CSS’da <code>p { color: red; }</code> yozib <b>hammasini qizil</b> qiling.</span></div>
+              <div class="step-item"><span class="num-sq">4</span><span>Ichidan bittasiga <code>class="maxsus"</code> bering va <code>.maxsus</code> ga boshqa <code>color</code> hamda <code>background-color</code> bering.</span></div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:14px;">
+            <div style="font-size:11px; font-weight:800; color:var(--text-muted); text-align:center;">NAMUNA <span class="ru">(ОБРАЗЕЦ)</span></div>
+            <div class="browser-mock">
+              <h2 style="font-size:18px; font-weight:900;">Top 5 o‘yinlarim</h2>
+              <div class="mock-red">1. Minecraft (p &rarr; red)</div>
+              <div class="mock-red">2. Counter-Strike 2 (p &rarr; red)</div>
+              <div class="mock-picked">3. FIFA 25 (.maxsus &rarr; ajralib turibdi!)</div>
+              <div class="mock-red">4. PUBG Mobile (p &rarr; red)</div>
+              <div class="mock-red">5. Roblox (p &rarr; red)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: CHECKLIST -->
+      <section class="slide">
+        <div>
+          <div class="tag">&lt;05 · topshirish&gt;</div>
+          <h1 class="stitle">Telegram’ga yuborishdan oldin bosing <span class="ru">(чек-лист)</span></h1>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px; flex:1; justify-content:center;">
+          <div class="check-card" onclick="this.classList.toggle('done')">⬜ 1. <code>index.html</code> va <code>style.css</code> bitta papkada yaratildi</div>
+          <div class="check-card" onclick="this.classList.toggle('done')">⬜ 2. <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> ulandi</div>
+          <div class="check-card" onclick="this.classList.toggle('done')">⬜ 3. 5 ta <code>&lt;p&gt;</code> element selector bilan qizil bo‘ldi</div>
+          <div class="check-card" onclick="this.classList.toggle('done')">⬜ 4. 1 ta <code>&lt;p&gt;</code> esa <code>.class</code> bilan ajralib chiqdi va skrinshot yuborildi</div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:14px; color:var(--green); font-weight:800;">🎉 Barakalla! Keyingi darsda Box Model (margin, padding, border) o‘tamiz.</span>
+          <button class="btn-ghost" onclick="goSlide(0)">↻ Boshidan</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="bottombar">
+    <button class="btn-ghost" onclick="prevSlide()">← Oldingi</button>
+    <div class="dots" id="dotsBar"></div>
+    <button class="btn-cyan" onclick="nextSlide()">Keyingi →</button>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0;
+
+    function buildDots() {
+      document.getElementById('dotsBar').innerHTML = slides.map((_, i) => `<div class="dot ${i === 0 ? 'active' : ''}" onclick="goSlide(${i})"></div>`).join('');
+    }
+    function goSlide(n) {
+      if (n < 0 || n >= slides.length) return;
+      slides[idx].classList.remove('active');
+      idx = n;
+      slides[idx].classList.add('active');
+      document.getElementById('scrollFrame').scrollTop = 0;
+      document.getElementById('slideCounter').textContent = `${String(idx + 1).padStart(2, '0')} / 05`;
+      document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i <= idx));
+    }
+    function nextSlide() { goSlide(idx + 1); }
+    function prevSlide() { goSlide(idx - 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (document.activeElement.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    const questions = [
+      { q: '1. Alohida style.css faylini ulash uchun qaysi teg ishlatiladi?', opts: ['<link>', '<style>'], ans: 0 },
+      { q: '2. CSS’da class (laqab) nomi oldidan qaysi belgi qo‘yiladi?', opts: ['# (panjara)', '. (nuqta)'], ans: 1 },
+      { q: '3. Matnning o‘ziga rang berish xususiyati (цвет текста)?', opts: ['color', 'background-color'], ans: 0 },
+      { q: '4. Orqa fon rangini o‘zgartirish (цвет фона)?', opts: ['color', 'background-color'], ans: 1 },
+      { q: '5. 5 ta <p> dan faqat bittasini ajratish uchun nima beramiz?', opts: ['class="nom"', '<h1>'], ans: 0 }
+    ];
+    let score = 0;
+    function initQuiz() {
+      document.getElementById('quizList').innerHTML = questions.map((item, i) => `
+        <div class="q-row" id="qr-${i}">
+          <span style="font-weight:700; font-size:14px;">${item.q}</span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-ghost mono" onclick="answerQ(${i}, 0)">${item.opts[0].replace(/</g,'&lt;').replace(/>/g,'&gt;')}</button>
+            <button class="btn-ghost mono" onclick="answerQ(${i}, 1)">${item.opts[1].replace(/</g,'&lt;').replace(/>/g,'&gt;')}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function answerQ(qIdx, choice) {
+      const row = document.getElementById('qr-' + qIdx);
+      if (row.dataset.done) return;
+      row.dataset.done = '1';
+      if (choice === questions[qIdx].ans) {
+        row.classList.add('ok');
+        score++;
+        document.getElementById('quizScore').textContent = `${score} / 5`;
+      } else row.classList.add('bad');
+    }
+
+    const defH = '<h2>Top 5 o‘yinlar<\/h2>\n<p>1. Minecraft<\/p>\n<p>2. CS2<\/p>\n<p class="maxsus">3. FIFA 25<\/p>\n<p>4. PUBG<\/p>\n<p>5. Roblox<\/p>';
+    const defC = 'p {\n  color: red;\n}\n\n.maxsus {\n  color: #032229;\n  background-color: #fde047;\n}';
+    function resetSandbox() {
+      document.getElementById('sbHtml').value = defH;
+      document.getElementById('sbCss').value = defC;
+      renderSandbox();
+    }
+    function renderSandbox() {
+      const h = document.getElementById('sbHtml').value;
+      const c = document.getElementById('sbCss').value;
+      document.getElementById('sbFrame').srcdoc = `<style>body{font-family:sans-serif;padding:12px;}${c}<\/style>${h}`;
+    }
+
+    buildDots();
+    initQuiz();
+    resetSandbox();
+  </script>
+</body>
+</html>
